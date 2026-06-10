@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JFSD 2026 — Jornada de Formación y Superación Docente | UVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a08;
+  --surface: #131310;
+  --card: #1c1c18;
+  --card-hover: #242420;
+  --border: rgba(201,162,39,0.15);
+  --gold: #C9A227;
+  --gold-light: #F0C845;
+  --orange: #FF6B35;
+  --magenta: #C0057F;
+  --purple: #7B00CC;
+  --grad: linear-gradient(135deg, #FF6B35, #C0057F 55%, #7B00CC);
+  --grad-gold: linear-gradient(135deg, #C9A227, #F0C845, #C9A227);
+  --text: #FFFFFF;
+  --text-muted: #9a9a90;
+  --text-soft: #C8C8C0;
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── LEAF TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cg opacity='0.04' fill='%23C9A227'%3E%3Cellipse cx='80' cy='60' rx='12' ry='50' transform='rotate(-30 80 60)'/%3E%3Cellipse cx='320' cy='80' rx='10' ry='45' transform='rotate(25 320 80)'/%3E%3Cellipse cx='200' cy='200' rx='14' ry='55' transform='rotate(-15 200 200)'/%3E%3Cellipse cx='50' cy='300' rx='11' ry='48' transform='rotate(40 50 300)'/%3E%3Cellipse cx='350' cy='320' rx='13' ry='52' transform='rotate(-35 350 320)'/%3E%3Cellipse cx='150' cy='380' rx='10' ry='42' transform='rotate(20 150 380)'/%3E%3Cellipse cx='280' cy='350' rx='12' ry='50' transform='rotate(-20 280 350)'/%3E%3Cellipse cx='380' cy='180' rx='9' ry='40' transform='rotate(50 380 180)'/%3E%3Cellipse cx='20' cy='160' rx='11' ry='46' transform='rotate(-45 20 160)'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LOGO IMAGES ── */
+.nav-logo-wrap {
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.nav-logo-img {
+  width: 112px;
+  height: auto;
+  margin-left: -38px;
+  margin-top: -38px;
+  display: block;
+}
+.hero-logo-img {
+  height: 240px;
+  width: auto;
+  border-radius: 24px;
+  filter: drop-shadow(0 0 40px rgba(201,162,39,0.35));
+}
+.footer-logo-wrap {
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.footer-logo-img {
+  width: 156px;
+  height: auto;
+  margin-left: -52px;
+  margin-top: -52px;
+  display: block;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,8,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo svg { width: 32px; height: 32px; }
+.nav-logo-text { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text); text-transform: uppercase; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--grad);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; transform: scale(1.03); }
+.hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 2rem 60px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,162,39,0.12);
+  border: 1px solid rgba(201,162,39,0.3);
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.hero-logo {
+  margin-bottom: 1.5rem;
+}
+.hero-logo svg { width: 80px; height: 80px; filter: drop-shadow(0 0 30px rgba(255,107,53,0.4)); }
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.hero-title .grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--text-soft);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+.hero-org {
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.hero-dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-bottom: 2.5rem;
+}
+.hero-dates strong { color: var(--gold-light); font-weight: 600; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 4rem; }
+.btn-primary {
+  background: var(--grad);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+.btn-primary:disabled {
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.65;
+  filter: grayscale(0.35);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ── SECTION SHARED ── */
+section { position: relative; z-index: 1; }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--grad);
+  border-radius: 2px;
+  margin: 1rem 0 2rem;
+}
+
+/* ── STATS ── */
+#stats {
+  padding: 80px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 3rem;
+}
+.stat-item {
+  background: var(--surface);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: background 0.2s;
+}
+.stat-item:hover { background: var(--card); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; line-height: 1.3; }
+
+/* ── EJES ── */
+#ejes { padding: 80px 0; }
+.ejes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.eje-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.eje-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 0;
+}
+.eje-card:hover::before { opacity: 0.07; }
+.eje-card:hover { transform: translateY(-4px); border-color: rgba(201,162,39,0.4); }
+.eje-card.active { border-color: var(--gold); background: rgba(201,162,39,0.08); }
+.eje-card > * { position: relative; z-index: 1; }
+.eje-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.eje-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+.eje-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.eje-count span {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ── CURSOS ── */
+#cursos { padding: 80px 0; background: var(--surface); }
+.filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+.filter-search {
+  flex: 1;
+  min-width: 200px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 20px 10px 44px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  position: relative;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.filter-search:focus { outline: none; border-color: var(--gold); }
+.filter-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.filter-btn:hover, .filter-btn.active {
+  background: rgba(201,162,39,0.12);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.courses-count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.courses-count strong { color: var(--gold); }
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+.course-card:hover { transform: translateY(-3px); border-color: rgba(201,162,39,0.3); }
+.course-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+.course-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.05);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.course-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-tipo { background: rgba(255,107,53,0.15); color: #FF8C5A; }
+.badge-modalidad-presencial { background: rgba(34,197,94,0.15); color: #4ADE80; }
+.badge-modalidad-virtual { background: rgba(96,165,250,0.15); color: #7AB8FF; }
+.badge-modalidad-online { background: rgba(167,139,250,0.15); color: #B8A0FF; }
+.course-title { font-weight: 600; font-size: 0.95rem; line-height: 1.4; color: var(--text); }
+.course-eje {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.course-facilitator {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.course-meta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.course-meta-item {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.course-objective {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.course-action {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  background: rgba(201,162,39,0.12);
+  border: 1px solid rgba(201,162,39,0.35);
+  color: var(--gold-light);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.course-action:hover { background: rgba(201,162,39,0.2); transform: translateY(-1px); }
+.course-action:disabled {
+  cursor: not-allowed;
+  transform: none;
+  background: rgba(255,107,53,0.12);
+  border-color: rgba(255,107,53,0.35);
+  color: #FF8C5A;
+}
+.course-capacity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.capacity-meter {
+  flex: 1 1 120px;
+  height: 6px;
+  min-width: 100px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+.capacity-meter span {
+  display: block;
+  height: 100%;
+  width: var(--fill, 0%);
+  border-radius: inherit;
+  background: var(--grad);
+}
+.capacity-full { color: #FF8C5A; font-weight: 700; }
+.capacity-open { color: #4ADE80; font-weight: 700; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--card);
+  border: 1px solid rgba(201,162,39,0.3);
+  border-radius: var(--radius);
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255,255,255,0.07);
+  border: none;
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.15); }
+.modal-eje { font-size: 0.75rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3; }
+.modal-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.modal-section { margin-bottom: 1.25rem; }
+.modal-section-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+.modal-section-value { font-size: 0.92rem; color: var(--text-soft); line-height: 1.6; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+#inscripcion {
+  padding: 80px 0;
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+}
+.registration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(320px, 1.15fr);
+  gap: 2rem;
+  align-items: start;
+}
+.registration-copy {
+  position: sticky;
+  top: 88px;
+}
+.registration-note {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-soft);
+  background: rgba(255,255,255,0.03);
+  font-size: 0.9rem;
+}
+.registration-card {
+  background: var(--card);
+  border: 1px solid rgba(201,162,39,0.25);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.registration-form {
+  display: grid;
+  gap: 1rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.form-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 0.9rem;
+  font: inherit;
+  outline: none;
+}
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.12);
+}
+.form-help {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.form-status {
+  min-height: 22px;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+.form-status.ok { color: #4ADE80; }
+.form-status.error { color: #FF8C5A; }
+
+/* ── CALENDAR ── */
+#calendario { padding: 80px 0; }
+.week-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+.week-tab {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+.week-tab.active, .week-tab:hover {
+  background: rgba(201,162,39,0.12);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.calendar-grid { display: none; }
+.calendar-grid.active { display: block; }
+.calendar-table-wrap { overflow-x: auto; }
+.calendar-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 700px;
+}
+.calendar-table th {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.calendar-table th:first-child { border-radius: 8px 0 0 0; }
+.calendar-table th:last-child { border-radius: 0 8px 0 0; }
+.calendar-table td {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  background: var(--card);
+  min-width: 140px;
+}
+.cal-day-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold);
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.cal-event {
+  background: rgba(255,107,53,0.08);
+  border: 1px solid rgba(255,107,53,0.2);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  margin-bottom: 4px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cal-event:hover { background: rgba(255,107,53,0.16); color: var(--text); }
+.cal-event:last-child { margin-bottom: 0; }
+.cal-empty { font-size: 0.7rem; color: rgba(255,255,255,0.15); text-align: center; padding: 1rem 0; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.footer-logo { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1rem; }
+.footer-logo svg { width: 36px; height: 36px; }
+.footer-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+.footer-gold { background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; }
+.footer-divider { width: 40px; height: 2px; background: var(--grad); border-radius: 2px; margin: 1.5rem auto; }
+
+/* ── ANIMS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0; right: 0;
+    background: rgba(10,10,8,0.98);
+    padding: 1rem 2rem 2rem;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+  }
+  .hero-title { font-size: 2rem; }
+  .modal-grid { grid-template-columns: 1fr; }
+  .registration-layout { grid-template-columns: 1fr; }
+  .registration-copy { position: static; }
+  .form-row { grid-template-columns: 1fr; }
+  .ejes-grid { grid-template-columns: repeat(2, 1fr); }
+  .courses-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .ejes-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-wrap"><img src="identidad/Wallpaper_negro_movil.jpg" class="nav-logo-img" alt="UVP"></div>
+    <span class="nav-logo-text">UVP · JFSD 2026</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#stats">Estadísticas</a></li>
+    <li><a href="#ejes">Ejes</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#inscripcion">Inscripción</a></li>
+    <li><a href="#calendario">Calendario</a></li>
+  </ul>
+  <a href="#inscripcion" class="nav-cta">Inscríbete</a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">45 Aniversario · Universidad del Valle de Puebla</div>
+  <div class="hero-logo">
+    <img src="identidad/Wallpaper_negro_movil.jpg" class="hero-logo-img" alt="UVP — 45 Aniversario">
+  </div>
+  <p class="hero-org">Universidad del Valle de Puebla · Centro de Formación y Superación Docente</p>
+  <h1 class="hero-title">
+    Jornada de <span class="grad-text">Formación</span><br>y Superación Docente
+  </h1>
+  <p class="hero-subtitle">JFSD 2026</p>
+  <div class="hero-dates">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <strong>29 de junio</strong> al <strong>17 de julio de 2026</strong>
+  </div>
+  <div class="hero-actions">
+    <a href="#cursos" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Explorar cursos
+    </a>
+    <a href="#calendario" class="btn-outline">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Ver calendario
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Desplaza para descubrir
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="section-inner">
+    <p class="section-label reveal">En números</p>
+    <h2 class="section-title reveal">Una jornada de<br><span style="background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">gran alcance formativo</span></h2>
+    <div class="divider reveal"></div>
+    <div class="stats-grid reveal">
+      <div class="stat-item"><div class="stat-num" data-target="66">0</div><div class="stat-label">Cursos y talleres</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="3000">0</div><div class="stat-label">Cupos disponibles totales</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="46">0</div><div class="stat-label">Cursos presenciales</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="12">0</div><div class="stat-label">Cursos a distancia</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="8">0</div><div class="stat-label">Cursos en plataforma</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="10">0</div><div class="stat-label">Ejes de formación</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="3">0</div><div class="stat-label">Semanas de jornada</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="1700">0</div><div class="stat-label">Cupos presenciales</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EJES -->
+<section id="ejes">
+  <div class="section-inner">
+    <p class="section-label reveal">Estructura académica</p>
+    <h2 class="section-title reveal">Ejes de formación</h2>
+    <p class="section-desc reveal">Filtra los cursos por eje temático para encontrar la formación más relevante a tu práctica docente.</p>
+    <div class="divider reveal"></div>
+    <div class="ejes-grid reveal" id="ejesGrid">
+      <div class="eje-card active" data-eje="todos" onclick="filterByEje('todos', this)">
+        <span class="eje-icon">✦</span>
+        <div class="eje-name">Todos los ejes</div>
+        <div class="eje-count"><span>66</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Didáctico" onclick="filterByEje('Didáctico', this)">
+        <span class="eje-icon">🎯</span>
+        <div class="eje-name">Didáctico</div>
+        <div class="eje-count"><span>6</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Pedagógico" onclick="filterByEje('Pedagógico', this)">
+        <span class="eje-icon">📚</span>
+        <div class="eje-name">Pedagógico</div>
+        <div class="eje-count"><span>12</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Psicológico" onclick="filterByEje('Psicológico', this)">
+        <span class="eje-icon">🧠</span>
+        <div class="eje-name">Psicológico</div>
+        <div class="eje-count"><span>4</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Filosófico" onclick="filterByEje('Filosófico', this)">
+        <span class="eje-icon">💡</span>
+        <div class="eje-name">Filosófico</div>
+        <div class="eje-count"><span>3</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Tecnológico" onclick="filterByEje('Tecnológico', this)">
+        <span class="eje-icon">⚡</span>
+        <div class="eje-name">Tecnológico</div>
+        <div class="eje-count"><span>7</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Sociocultural" onclick="filterByEje('Sociocultural', this)">
+        <span class="eje-icon">🌐</span>
+        <div class="eje-name">Sociocultural</div>
+        <div class="eje-count"><span>4</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Investigación" onclick="filterByEje('Investigación', this)">
+        <span class="eje-icon">🔬</span>
+        <div class="eje-name">Investigación</div>
+        <div class="eje-count"><span>1</span> curso</div>
+      </div>
+      <div class="eje-card" data-eje="Gestión" onclick="filterByEje('Gestión', this)">
+        <span class="eje-icon">📋</span>
+        <div class="eje-name">Gestión Académica</div>
+        <div class="eje-count"><span>2</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Especializada" onclick="filterByEje('Especializada', this)">
+        <span class="eje-icon">🏅</span>
+        <div class="eje-name">Cap. Especializada</div>
+        <div class="eje-count"><span>21</span> cursos</div>
+      </div>
+      <div class="eje-card" data-eje="Básicos" onclick="filterByEje('Básicos', this)">
+        <span class="eje-icon">🌱</span>
+        <div class="eje-name">Básicos</div>
+        <div class="eje-count"><span>6</span> cursos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section id="cursos">
+  <div class="section-inner">
+    <p class="section-label reveal">Oferta formativa</p>
+    <h2 class="section-title reveal">Todos los cursos</h2>
+    <div class="divider reveal"></div>
+    <div class="filters reveal">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9a90" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="filter-search" id="searchInput" placeholder="Buscar curso, facilitador, tema..." oninput="applyFilters()">
+      </div>
+      <button class="filter-btn active" data-modal="Todos" onclick="filterByModal('Todos',this)">Todos</button>
+      <button class="filter-btn" data-modal="Presencial" onclick="filterByModal('Presencial',this)">Presencial</button>
+      <button class="filter-btn" data-modal="Virtual" onclick="filterByModal('Virtual',this)">Virtual</button>
+      <button class="filter-btn" data-modal="Online" onclick="filterByModal('Online',this)">Online / Plataforma</button>
+    </div>
+    <p class="courses-count" id="coursesCount">Mostrando <strong>70</strong> cursos</p>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- INSCRIPCION -->
+<section id="inscripcion">
+  <div class="section-inner">
+    <div class="registration-layout">
+      <div class="registration-copy reveal">
+        <p class="section-label">Registro</p>
+        <h2 class="section-title">Formulario de inscripción</h2>
+        <p class="section-desc">Selecciona tu curso y captura tus datos institucionales. También puedes llegar aquí desde el botón de inscripción dentro de cada curso.</p>
+        <div class="registration-note" id="availabilitySummary">Cargando disponibilidad de cupos...</div>
+      </div>
+      <div class="registration-card reveal">
+        <form class="registration-form" id="registrationForm">
+          <div class="form-field">
+            <label for="courseSelect">Curso</label>
+            <select id="courseSelect" name="curso" required>
+              <option value="">Selecciona un curso</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="sessionSelect">Horario y aula</label>
+            <select id="sessionSelect" name="sesion_id" required>
+              <option value="">Primero selecciona un curso</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fullName">Nombre completo</label>
+              <input id="fullName" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="studentId">Matrícula</label>
+              <input id="studentId" name="matricula" type="text" autocomplete="off" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="email">Correo</label>
+            <input id="email" name="correo" type="email" autocomplete="email" required>
+          </div>
+          <input type="hidden" id="courseId" name="curso_id">
+          <input type="hidden" id="courseModality" name="modalidad">
+          <input type="hidden" id="sessionDate" name="sesion_fecha">
+          <input type="hidden" id="sessionSchedule" name="sesion_horario">
+          <input type="hidden" id="sessionRoom" name="sesion_aula">
+          <p class="form-help">El registro se envía a Google Sheets y se bloquea automáticamente cuando el horario elegido alcanza su cupo.</p>
+          <button type="submit" class="btn-primary" id="registrationSubmit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+            Enviar inscripción
+          </button>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+<section id="calendario">
+  <div class="section-inner">
+    <p class="section-label reveal">Programación</p>
+    <h2 class="section-title reveal">Calendario de actividades</h2>
+    <p class="section-desc reveal">Tres semanas intensivas. Haz clic en cualquier sesión para ver los detalles del curso.</p>
+    <div class="divider reveal"></div>
+    <div class="week-tabs reveal">
+      <button class="week-tab active" onclick="showWeek(0,this)">Semana 1 · 29 Jun – 4 Jul</button>
+      <button class="week-tab" onclick="showWeek(1,this)">Semana 2 · 6 – 11 Jul</button>
+      <button class="week-tab" onclick="showWeek(2,this)">Semana 3 · 13 – 17 Jul</button>
+    </div>
+    <div id="calendarContainer" class="reveal"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-wrap"><img src="identidad/Wallpaper_negro_movil.jpg" class="footer-logo-img" alt="UVP"></div>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-text">
+    <span class="footer-gold">Universidad del Valle de Puebla</span><br>
+    Centro de Formación y Superación Docente<br>
+    Jornada de Formación y Superación Docente 2026<br>
+    <span style="color:rgba(154,154,144,0.6);font-size:0.8rem;margin-top:0.5rem;display:block;">29 de junio al 17 de julio de 2026 · 45 Aniversario</span>
+  </p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const CURSOS = [
+  {"id": 1, "no": 1, "eje": "Didáctico", "titulo": "Dinámicas de Control en el Aula", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Samuel Martínez Torres", "fechas": "Sabado 11 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "3202 Complejo Aztlán", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Transformar la gestión de su entorno educativo y la interacción grupal, mediante el diseño e implementación de estrategias, con el fin de garantizar un clima propicio al desarrollo académico.", "sesiones": [{"id": "1-1", "fecha": "Sabado 11 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "3202 Complejo Aztlán", "cupo": 25}]},
+  {"id": 2, "no": 2, "eje": "Didáctico", "titulo": "Storytelling de impacto: conectando con mis estudiantes", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Alejandro Pérez Hernández", "fechas": "Lunes 29 de junio", "horario": "15:00 a 18:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Utilizar la metodología del storytelling como estrategia innovadora para desarrollar un aprendizaje dinámico y significativo en los estudiantes.", "sesiones": [{"id": "2-1", "fecha": "Lunes 29 de junio", "horario": "15:00 a 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "2-2", "fecha": "viernes 17 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 3, "no": 3, "eje": "Didáctico", "titulo": "Creación de entornos de aprendizaje seguros y colaborativos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Israel Arturo Ahuatzi Flores", "fechas": "Martes 07 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "6303 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Implementar estregatias de gestión aulica, a través del análisis de las interacciones y usos de herramientas de regulación afectiva, para transformar el entorno aulico.", "sesiones": [{"id": "3-1", "fecha": "Martes 07 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "3-2", "fecha": "viernes 17 de julio", "horario": "15:00 a 18:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 4, "no": 4, "eje": "Didáctico", "titulo": "Activación física durante las clases como herramienta de mejora en el aprendizaje*", "tipo": "Curso", "modalidad": "Presencial", "duracion": "2 hrs", "facilitador": "Mtra. Anahi Baez Montes", "fechas": "Miércoles 01 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 3, "cupoSesion": 25, "cupo": 75, "objetivo": "Incorporar estrategias de activación física breves y estructuradas durante las sesiones de clase, con el propósito de mejorar la atención, el rendimiento académico y el bienestar general de los estudiantes", "sesiones": [{"id": "4-1", "fecha": "Miércoles 01 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "4-2", "fecha": "Viernes 10 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "4-3", "fecha": "Lunes 13 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 5, "no": 5, "eje": "Didáctico", "titulo": "Arquitectura de Aprendizaje Activo", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Norma I. Xique Conde", "fechas": "Martes 14 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 3, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Construir experiencias de aprendizaje basadas en estrategias innovadoras, mediante el uso de recursos visuales y la planificación estructurada, para fomentar el protagonismo del estudiante", "sesiones": [{"id": "5-1", "fecha": "Martes 14 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 6, "no": 6, "eje": "Didáctico", "titulo": "La evaluación como proceso", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Rosa Beatríz Rangel García", "fechas": "Lunes 29 de junio", "horario": "16:00 - 18:00 Hrs.", "semana": 1, "aula": "Aula Zoom", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Estructurar sistemas de evaluación integrales, mediante la selección y diseño de instrumentos alineados al proceso de enseñanza para obtener evidencias precisas del desempeño estudiantil", "sesiones": [{"id": "6-1", "fecha": "Lunes 29 de junio", "horario": "16:00 - 18:00 Hrs.", "aula": "Aula Zoom", "cupo": 25}, {"id": "6-2", "fecha": "16 de julio", "horario": "16:00 - 18:00 Hrs.", "aula": "Aula Zoom", "cupo": 25}]},
+  {"id": 7, "no": 7, "eje": "Pedagógico", "titulo": "Adaptación Curricular y Metodológica en el Aula Universitaria", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Dra. Sara Cecilia Deloya Robledo", "fechas": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Implementar adaptaciones curriculares y metodológicas a través del diagnóstico de la diversidad del alumnado, garantizando la flexibilidad de las estrategias de enseñanza", "sesiones": [{"id": "7-1", "fecha": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "7-2", "fecha": "10 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 8, "no": 8, "eje": "Pedagógico", "titulo": "Arquitectura de Aprendizaje Universitario", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Rey Jesús Cruz Galindo", "fechas": "Miércoles 15 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 3, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Conocer estrategias de aprendizaje activo, a través de la implementación de diversas metodologías para situar al estudiante como protagonista del proceso de la construcción del conocimiento", "sesiones": [{"id": "8-1", "fecha": "Miércoles 15 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 9, "no": 9, "eje": "Pedagógico", "titulo": "Pedagogía Universitaria en el Siglo XXI", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Dr. Edgar Gómez Bonilla", "fechas": "Jueves 09 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Fundamental la práctica educativa en los principios de las teorías contemporáneas, mediante el análisis criticos de las mismas, para la construcción de entornos de aprendizaje significativos.", "sesiones": [{"id": "9-1", "fecha": "Jueves 09 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 10, "no": 10, "eje": "Pedagógico", "titulo": "Aula: Comunidad de aprendizaje", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Adriana Velazquez Ugalde", "fechas": "Lunes 29 de junio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 3, "cupoSesion": 25, "cupo": 75, "objetivo": "Integrar los principios del enfoque socio constructivista mediante la gestión de comunidades de aprendizaje y mediación pedagógica para favorecer la co-construcción de saberes colectivos y significativos dentro del aula", "sesiones": [{"id": "10-1", "fecha": "Lunes 29 de junio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "10-2", "fecha": "Martes 07 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "10-3", "fecha": "Jueves 16 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 11, "no": 11, "eje": "Pedagógico", "titulo": "De la Teoría al Aula", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. M. Bertha Padilla Zurita", "fechas": "30 de junio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Diseñar planeaciones didácticas orientadas al desarrollo de competencias integrales, mediante la alineación de resultados de aprendizaje para garantizar la movilización de conocimientos de manera eficaz", "sesiones": [{"id": "11-1", "fecha": "30 de junio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "11-2", "fecha": "Viernes 10 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 12, "no": 12, "eje": "Pedagógico", "titulo": "Sincronía Académica", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Maria del Carmen López y Lic. Karina Ochoa Torres", "fechas": "Lunes 29 de junio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Redefinir la pertinencia curricular a partir de la actualización del perfil de egreso, mediante mecanismos de flexibilidad y ejes de transversalidad, para desarrollar una oferta más dinámica facilitando la adaptación del estudiante al contexto", "sesiones": [{"id": "12-1", "fecha": "Lunes 29 de junio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "12-2", "fecha": "Jueves 16 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 13, "no": 13, "eje": "Pedagógico", "titulo": "Metodologías activas de aprendizaje", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Cinthya Morales Ferrusca", "fechas": "Martes 07 de julio", "horario": "15:00 - 17:00 Hrs", "semana": 2, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Seleccionar la metodología activa más adecuada a su disciplina, mediante el análisis de las competencias declaras en el programa de estudio, para transformar su clase en un proceso dinámico", "sesiones": [{"id": "13-1", "fecha": "Martes 07 de julio", "horario": "15:00 - 17:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 50}]},
+  {"id": 14, "no": 14, "eje": "Pedagógico", "titulo": "Aprendizaje Basado en Proyectos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Carlos Ángel Crisóstomo Rosas", "fechas": "Jueves 02 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Aplicar las fases del Aprendizaje Basado en Proyectos en el aula, a través del trabajo colaborativo y la resolución de problemas complejos", "sesiones": [{"id": "14-1", "fecha": "Jueves 02 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "14-2", "fecha": "Lunes 13 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 15, "no": 15, "eje": "Pedagógico", "titulo": "Flipped Classroom", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Dra. Laura Itzel Ibarra Olayo", "fechas": "06 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "6303 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Analizar la importancia del aprendizaje activo fuera del aula, a través de la gestión de espacios de aprendizaje, para la adquisión de conocimientos base.", "sesiones": [{"id": "15-1", "fecha": "06 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 16, "no": 16, "eje": "Pedagógico", "titulo": "El ABP en la educación superior", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Georgina Orio Abarca", "fechas": "Miércoles 8 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Construir escenarios o situaciones problema, mediante la identificación de desafíos reales, para estimular el razonamiento y autonomía del estudiante", "sesiones": [{"id": "16-1", "fecha": "Miércoles 8 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 17, "no": 17, "eje": "Pedagógico", "titulo": "Recursos educativos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Marissa Alaffita Castillo", "fechas": "15 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 3, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Emplear estrategias de ludificación y diseño motivacional en su planeación didáctica, a través de diversas herramientas pedagógicas, para la transformación de la percepción del aprendizaje", "sesiones": [{"id": "17-1", "fecha": "15 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 18, "no": 18, "eje": "Pedagógico", "titulo": "Herramientas Digitales y Estrategias para la Colaboración en Red", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Marisol Lopez Torres", "fechas": "Miercoles 08 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "Lab. de Comp. 04 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Crear un ecosistema de herramientas digitales para el trabajo síncrono y asíncrono, mediante la selección de plataformas para dinamizar la interacción entre los estudiantes y promover el conocimiento colectivo", "sesiones": [{"id": "18-1", "fecha": "Miercoles 08 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "Lab. de Comp. 04 Complejo Teocalli", "cupo": 25}]},
+  {"id": 19, "no": 19, "eje": "Psicológico", "titulo": "Estrategias de Motivación Intrínseca", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Adriana alvarez Chilaca", "fechas": "Miércoles 8 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "6303 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Diseñar ambientes de aprendizaje promotores de la autonomía, mediante la aplicación de estrategias socioemocionales que fortalezcan la pertenencia del estudiante", "sesiones": [{"id": "19-1", "fecha": "Miércoles 8 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 20, "no": 20, "eje": "Psicológico", "titulo": "El Vínculo como Motor del Aprendizaje", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Eduardo Fernando Quiroz Pérez", "fechas": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Gestionar entornos de aprendizajes seguros, mediante el análisis de los disparadores conductuales y emocionales de los estudiantes, permitiendo una intervención pedagógica que priorice el vínculo afectivo como base de la disciplina y el compromiso académico", "sesiones": [{"id": "20-1", "fecha": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "20-2", "fecha": "Viernes 17 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 21, "no": 21, "eje": "Psicológico", "titulo": "Liderazgo Docente", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Aldo Chiquini Zamora", "fechas": "Miércoles 8", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "6303 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Integrar estrategias de liderazgo a través del modelaje de expectativas y la vinculación de los contenidos, para elevar los niveles de persistencia y compromiso de los estudiantes", "sesiones": [{"id": "21-1", "fecha": "Miércoles 8", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 22, "no": 22, "eje": "Psicológico", "titulo": "Comunicación Asertiva en Entornos Académicos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Manuel Alejadro Puerto Suspes", "fechas": "Lunes 29 de junio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Aplicar técnicas de comunicación asertiva y escucha activa, mediante el análisis de casos críticos y el uso de lenguaje libre de juicos, para desacelerar situaciones de tensión en el aula.", "sesiones": [{"id": "22-1", "fecha": "Lunes 29 de junio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "22-2", "fecha": "Miércoles 15 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 23, "no": 23, "eje": "Filosófico", "titulo": "De la práctica profesional a la identidad docente", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtro. Maximo Rayón Otero", "fechas": "Miércoles 01 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 1, "aula": "Sala Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Reorientar su identidad profesional hacia un rol pedagógico basado en la ética docente, a través de la reflexión de su trayectoria y el impacto de su influencia. Asumiendo un compromiso ético en la formación de los futuros profesionales", "sesiones": [{"id": "23-1", "fecha": "Miércoles 01 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}, {"id": "23-2", "fecha": "Jueves 16 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 24, "no": 24, "eje": "Filosófico", "titulo": "Fundamentos filosóficos de la educación", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtro. Iván Rodríguez Rodríguez", "fechas": "02 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 1, "aula": "Sala Zoom", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Analizar  los principales paradigmas filosóficos que sustentan la educación contemporánea, mediante el estudio comparativo, para fundamentar su modelo pedagógico y dotar de coherencia teórica su quehacer profesional docente", "sesiones": [{"id": "24-1", "fecha": "02 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 25, "no": 25, "eje": "Filosófico", "titulo": "Sentido social de la educación superior", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtro. Abraham Montiel Martinez", "fechas": "Viernes 03 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 1, "aula": "Sala Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Problematizar el sentido social de su práctica pedagógica a través del debate reflexivo reorientando así su labor hacia la formación de profesionales críticos mismos que contribuyan a la sociedad", "sesiones": [{"id": "25-1", "fecha": "Viernes 03 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}, {"id": "25-2", "fecha": "Lunes 13 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 26, "no": 26, "eje": "Tecnológico", "titulo": "Aprendizaje híbrido y educación online", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Marcela Guerrero Serrano", "fechas": "Martes 07 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 2, "aula": "Aula Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Aplicar secuencias didácticas bajo modelos de aprendizaje híbrido, mediante la integración de herramientas online, para optimizar los tiempos de preespecialidad.", "sesiones": [{"id": "26-1", "fecha": "Martes 07 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Aula Zoom", "cupo": 50}, {"id": "26-2", "fecha": "Miércoles 15 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Aula Zoom", "cupo": 50}]},
+  {"id": 27, "no": 27, "eje": "Tecnológico", "titulo": "UVP ONLINE, más allá de foros y lecturas", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtro. Francisco J. Tovar Narvaez", "fechas": "Jueves 09 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 2, "aula": "Sala Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Fortalecer los conocimientos sobre el uso de la plataforma institucional, a través de las distintas herramientas que integra la plataforma, y así poder mejorar su uso y eficientar el trabajo de los estudiantes", "sesiones": [{"id": "27-1", "fecha": "Jueves 09 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}, {"id": "27-2", "fecha": "Viernes 17 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 28, "no": 28, "eje": "Tecnológico", "titulo": "Creación de contenido multimedia educativo", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Mtra. Marcela Guerrero Serrano", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "El docente producirá recurdos educativos multimedia mediante el uso de herramientas digitales para dinamizar el proceso de enseñanza aprendizaje y facilitar la comprensión de conceptos de la asignatura.", "sesiones": [{"id": "28-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 29, "no": 29, "eje": "Tecnológico", "titulo": "Innovación Pedagógica y Transformación Digital en la Educación", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Marcela Guerrero Serrano", "fechas": "Martes 30 de junio", "horario": "12:00 - 14:00 Hrs", "semana": 1, "aula": "Sala Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Transformar la práctica docente a través de la implementación de metodologías actividades mediadas por las TIC, para mejorar el compromiso del estudiante.", "sesiones": [{"id": "29-1", "fecha": "Martes 30 de junio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}, {"id": "29-2", "fecha": "Viernes 10 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 30, "no": 30, "eje": "Tecnológico", "titulo": "Producción de Recursos Educativos Multimodales con IA", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Eduardo ortega Montiel", "fechas": "Martes 07 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "Lab. de Comp. 04 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Producir de manera asistida recursos educativos, a través de la ingeniería de prompts y herramientas de la IA generativa, para diversificar los estímulos de aprendizaje de sus estudiantes", "sesiones": [{"id": "30-1", "fecha": "Martes 07 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "Lab. de Comp. 04 Complejo Teocalli", "cupo": 25}]},
+  {"id": 31, "no": 31, "eje": "Tecnológico", "titulo": "Del contenido al producto: Cómo convertir la información en experiencias de aprendizaje digitales activas", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Lic. Aolani Acosta Pelaez", "fechas": "Sábado 11 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "Lab. de Comp. 07 Complejo Aztlán", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Transformar su práctica docente mediante la creación de actividades donde el estudiante construye conocimiento a partir de la investigación guiada, el uso de la inteligencia artificial y la generación de productos digitales", "sesiones": [{"id": "31-1", "fecha": "Sábado 11 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "Lab. de Comp. 07 Complejo Aztlán", "cupo": 25}]},
+  {"id": 32, "no": 32, "eje": "Tecnológico", "titulo": "Gestión del celular como herramienta pedagógica.", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. Alfredo Adrian Gonzalez Lazcano", "fechas": "Viernes 17 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 3, "aula": "Lab. de Comp. 04 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Integrar estrategias didácticas basadas en el uso de dispositivos móviles, a través de la exploración de aplicaciones educativas, gamificación y curación de contenidos digitales, con el fin de transformar su dispositivo móvil de un factor de distracción a un recurso pedagógico activo.", "sesiones": [{"id": "32-1", "fecha": "Viernes 17 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "Lab. de Comp. 04 Complejo Teocalli", "cupo": 25}]},
+  {"id": 33, "no": 33, "eje": "Sociocultural", "titulo": "La inclusión en el aula ¿Neurodivergencias?", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Lizette García Sánchez", "fechas": "13 de julio", "horario": "09:00 - 11:00 Hrs", "semana": 3, "aula": "Sala Zoom", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Analizar la importancia de la inclusión educativa mediante la reflexión sobre las barreras físicas y actitudinales presentes en el contexto áulico, con el fin de diseñar y aplicar estrategias que fortalezcan la práctica docente.", "sesiones": [{"id": "33-1", "fecha": "13 de julio", "horario": "09:00 - 11:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 34, "no": 34, "eje": "Sociocultural", "titulo": "Perspectiva de Género en el Aula Universitaria", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 hrs", "facilitador": "Mtra. Gisell Soriana Gómez", "fechas": "Miércoles 08 de julio", "horario": "12:00 - 14:00 Hrs", "semana": 2, "aula": "Sala Zoom", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Identificar las dinámicas de poder, micromachismos y estereotipos presentes en el entorno universitario a través del análisis crítico de casos reales y la autorreflexión de su propia práctica para construir un aula segura, inclusiva y libre de violencia de género", "sesiones": [{"id": "34-1", "fecha": "Miércoles 08 de julio", "horario": "12:00 - 14:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 35, "no": 35, "eje": "Sociocultural", "titulo": "Principios de la neuropsicopedagogía", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Flor Yañez Torres", "fechas": "Miercoles 01 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Comprender los fundamentos biológicos y cognitivos del aprendizaje, mediante el diseño de estrategias didácticas para optimizar los procesos de atención, memoria y motivación en los estudiantes para el logro de un aprendizaje profundo y significativo", "sesiones": [{"id": "35-1", "fecha": "Miercoles 01 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "35-2", "fecha": "Jueves 16 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 36, "no": 36, "eje": "Sociocultural", "titulo": "Gestión de la vida digital para la sana convivencia", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Dra. Brenda M. Bello Briones", "fechas": "Jueves 09 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Aplicar competencias digitales éticas y socioemocionales para acompañar a los estudiantes en la gestión responsable de su vida digital, mediante el análisis de riesgos, buenas prácticas y estrategias de prevención, con el propósito de fomentar una cultura de sana convivencia, ciudadanía digital y bienestar en entornos virtuales educativos y sociales.", "sesiones": [{"id": "36-1", "fecha": "Jueves 09 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "36-2", "fecha": "Jueves 16 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 37, "no": 37, "eje": "Investigación", "titulo": "Introducción a la escritura de artículos científicos en LaTex con Overleaf y Gemini", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Silvia Varinia Flores Guarneros", "fechas": "06 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "Lab. de Comp. 04 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Que  el participante adquiera los fundamentos para la escritura de artículos científicos en LaTex, empleando Overleaf y apoyándose en herramientos de inteligencia artificial, mediante la creación de un documento colaborativo con secciones, fórmulas, tablas, imágenes y referencias", "sesiones": [{"id": "37-1", "fecha": "06 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "Lab. de Comp. 04 Complejo Teocalli", "cupo": 25}]},
+  {"id": 38, "no": 38, "eje": "Gestión", "titulo": "Amoxtli Práctico", "tipo": "Curso", "modalidad": "Presencial", "duracion": "2 hrs", "facilitador": "Mtra. Adriana Acevedo Lucero", "fechas": "Lunes 06 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Planear clases de manera eficaz y eficiente, de acuerdo a la secuencia institucional y así lograr los objetivos del modelo educativo.", "sesiones": [{"id": "38-1", "fecha": "Lunes 06 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "38-2", "fecha": "Martes 14 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 39, "no": 39, "eje": "Gestión", "titulo": "Conceptos básicos del diseño curricular", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Maria del Carmen López y Lic. Karina Ochoa Torres", "fechas": "Miércoles 01 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Capacitar a los docentes en el llenado técnico y pedagógico de los formatos de diseño curricular, asegurando la coherencia lógica entre la distribución de créditos, los fines de aprendizaje y los criterios de evaluación, conforme a la normativa institucional establecida.", "sesiones": [{"id": "39-1", "fecha": "Miércoles 01 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "39-2", "fecha": "Martes 07 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 40, "no": 40, "eje": "Especializada", "titulo": "Autonomía, Carácter y Propósito", "tipo": "Taller", "modalidad": "Presencial", "duracion": "8hr", "facilitador": "Dr. José David García C.", "fechas": "Martes 30 de junio y Jueves 02 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El docente será capaz de analizar su rol como agente autónomo dentro de la comunidad universitaria y el contexto contemporáneo, aplicando marcos conceptuales de la filosofía estoica para gestionar la adversidad académica y personal.", "sesiones": [{"id": "40-1", "fecha": "Martes 30 de junio y Jueves 02 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}, {"id": "40-2", "fecha": "Lunes 13 y miercoles 15 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 41, "no": 41, "eje": "Especializada", "titulo": "Pensamiento Analítico y Lógico", "tipo": "Curso", "modalidad": "Presencial", "duracion": "4hr", "facilitador": "Mtro. Ricardo Arturo Nicolás  Francisco", "fechas": "Miércoles 01 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El docente será capaz de manejar los fundamentos del razonamiento lógico formal, comprender la lógica proposicional y de predicados, y aplicar estos principios como base rigurosa para el estudio de disciplinas cuantitativas, computacionales y científicas.", "sesiones": [{"id": "41-1", "fecha": "Miércoles 01 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 42, "no": 42, "eje": "Especializada", "titulo": "Narrativa de Ideas y Argumentos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3hr", "facilitador": "Mtro José Agustín Genis Castelán", "fechas": "Miércoles 8 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El Docente analizará y producirá discursos complejos mediante el dominio de las competencias lingüísticas de lectura, escritura y oralidad para diseñar productos académicos originales con rigor lógico y ético.", "sesiones": [{"id": "42-1", "fecha": "Miércoles 8 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 43, "no": 43, "eje": "Especializada", "titulo": "Programación Asistida por Inteligencia Artificial", "tipo": "Taller", "modalidad": "Presencial", "duracion": "5hr", "facilitador": "Mtro. Oman Fernando García Franco", "fechas": "Grupo Matutino: 07 y 09 de julio Grupo Vespertino: 01 y 03 de julio", "horario": "—", "semana": 2, "aula": "Lab. de Comp. 04 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "El docente diseñará soluciones algorítmicas utilizando el lenguaje Python y evaluará la calidad del código generado por Inteligencia Artificial.", "sesiones": [{"id": "43-1", "fecha": "Grupo Matutino: 07 y 09 de julio Grupo Vespertino: 01 y 03 de julio", "horario": "—", "aula": "Lab. de Comp. 04 Complejo Teocalli", "cupo": 25}]},
+  {"id": 44, "no": 44, "eje": "Especializada", "titulo": "Alineación: EC0217 Impartición de cursos de formación del capital humano de manera presencial grupal.", "tipo": "Taller", "modalidad": "Presencial", "duracion": "9hr", "facilitador": "Mtro. Oscar Olaf Huey Carbente", "fechas": "06, 08 10 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 2, "aula": "6302 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El docente conocerá los lineamientos del Estandar de competencia EC0217, mediante estrategias de alineación para su futura acreditación y obtención del certificado", "sesiones": [{"id": "44-1", "fecha": "06, 08 10 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6302 Complejo Teocalli", "cupo": 25}]},
+  {"id": 45, "no": 45, "eje": "Especializada", "titulo": "Primeros auxilios", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Patricia Morales Rechy", "fechas": "Sabado 04 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "Multiusos 2 Complejo Aztlán", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Capacitar al personal docente en la correcta aplicación de las técnicas de Soporte Vital Básico para la atención de emergencias médicas, priorizando la evaluación y actuación inmediata en situaciones de paro cardiorrespiratorio y otras condiciones críticas.", "sesiones": [{"id": "45-1", "fecha": "Sabado 04 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "Multiusos 2 Complejo Aztlán", "cupo": 25}, {"id": "45-2", "fecha": "Lunes 13 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 46, "no": 46, "eje": "Especializada", "titulo": "Comunicación Estratégica y Gestión de Equipos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Patricia Rodríguez Sayola", "fechas": "Martes 30 de junio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6303  Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Dominar herramientas de comunicación asertiva, mediante la gestión de equipos y grupos académicos con un enfoque estratégico que optimice el clima áulico", "sesiones": [{"id": "46-1", "fecha": "Martes 30 de junio", "horario": "15:00 - 18:00 Hrs", "aula": "6303  Complejo Teocalli", "cupo": 25}, {"id": "46-2", "fecha": "martes 14 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304  Complejo Teocalli", "cupo": 25}]},
+  {"id": 47, "no": 47, "eje": "Especializada", "titulo": "Primeros auxilios psicologicos", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "CAPS", "fechas": "Jueves 02 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 3, "cupoSesion": 25, "cupo": 75, "objetivo": "Capacitar al personal docente en la aplicación de primeros auxilios psicológicos ante situaciones de crisis, emergencia o malestar emocional en estudiantes, mediante el desarrollo de habilidades de contención e intervención inicial y canalización al CAPS, con el fin de ofrecer una respuesta oportuna, empática y ética.", "sesiones": [{"id": "47-1", "fecha": "Jueves 02 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "47-2", "fecha": "06 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}, {"id": "47-3", "fecha": "viernes 17 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 48, "no": 48, "eje": "Especializada", "titulo": "Metodología STEM", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Isabel Cortes Cuellar", "fechas": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6304 Complejo Teocalli", "periodicidad": 2, "cupoSesion": 25, "cupo": 50, "objetivo": "Diseñar proyectos educativos interdisciplinarios mediante la integración articulada de la Ciencia, la Tecnología, la Ingeniería y las Matemáticas, para desarrollar el pensamiento crítico, la resolución de problemas reales y las competencias del siglo XXI en los estudiantes de licenciatura", "sesiones": [{"id": "48-1", "fecha": "Viernes 03 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}, {"id": "48-2", "fecha": "Miércoles 15 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 49, "no": 49, "eje": "Especializada", "titulo": "De la comprensión emocional a la empatía", "tipo": "Taller", "modalidad": "Presencial", "duracion": "2 hrs", "facilitador": "Dra. Rocio Fragoso Luzuriaga", "fechas": "Miercoles 01 de julio", "horario": "10:00 - 12:00 Hrs.", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El docente construye espacios de validación emocional mediante el diseño de acuerdos de convivencia y estrategias de contención ante situaciones de estrés o frustración estudiantil para favorecer la salud mental, la participación libre y el compromiso académico de los estudiantes", "sesiones": [{"id": "49-1", "fecha": "Miercoles 01 de julio", "horario": "10:00 - 12:00 Hrs.", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 50, "no": 50, "eje": "Especializada", "titulo": "Simuladores médicos y mesa Anatomage", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtra. Margarita L. Coyotzi Ojeda", "fechas": "Viernes 10 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 2, "aula": "Lab. Mesa Anatomage Complejo Aztlán", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Desarrollar en los docentes universitarios las habilidades necesarias para el uso pedagógico de la mesa digital Anatomage, mediante la exploración de sus funcionalidades, herramientas interactivas y aplicaciones didácticas, con el fin de integrarla eficazmente en su práctica docente y enriquecer el proceso de enseñanza-aprendizaje en las carreras del área de ciencias de la salud", "sesiones": [{"id": "50-1", "fecha": "Viernes 10 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "Lab. Mesa Anatomage Complejo Aztlán", "cupo": 25}]},
+  {"id": 51, "no": 51, "eje": "Especializada", "titulo": "Técnicas básicas de laboratorio para docencia en ciencias químico biológicas en ciencias de la salud", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Mtro. David González Albarrán", "fechas": "Viernes 03 de julio", "horario": "15:00 - 18:00 Hrs", "semana": 1, "aula": "Lab. de Ciencias Básicas Complejo Aztlán", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Conocer las técnicas básicas de laboratorio de manera segura y eficiente, a través de la ejecución y supervisión del uso de equipos y materiales adecuados, con el fin de mejorar las prácticas en los estudiantes promoviendo el desarrollo de habilidades científicas de diversas áreas de la educación.", "sesiones": [{"id": "51-1", "fecha": "Viernes 03 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "Lab. de Ciencias Básicas Complejo Aztlán", "cupo": 25}]},
+  {"id": 52, "no": 52, "eje": "Especializada", "titulo": "Prevención del acoso, violencia de género y discriminación", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs", "facilitador": "Dra. Norma Angelica Molina Padilla", "fechas": "Viernes 03 de julio", "horario": "10:00 - 12:00 Hrs.", "semana": 1, "aula": "6303 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Fortalecer las capacidades de los docentes para identificar, prevenir y abordar situaciones de acoso, violencia de género y discriminacion, promoviendo ambientes seguros, inclusivo y respetuosos, así como el cumplimiento de los marcos normativos institucionales y legales que garantiza la igual y la protección de la comunidad estudiantil.", "sesiones": [{"id": "52-1", "fecha": "Viernes 03 de julio", "horario": "10:00 - 12:00 Hrs.", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 53, "no": 53, "eje": "Especializada", "titulo": "GEMINI para docentes", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Mtra. Marcela Guerrero Serrano", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Optimizar la labor académica mediante la integración estratégica de Gemini en el entorno de Google Workspace, facilitando la automatización de tareas administrativas repetitivas, el diseño de recursos de aprendizaje innovadores y el análisis de tendencias educativas para potenciar la toma de decisiones informada y enriquecer la experiencia docente.", "sesiones": [{"id": "53-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 54, "no": 54, "eje": "Especializada", "titulo": "Estrategias para evitar el Iagiarismo", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Mtra. Marcela Guerrero Serrano", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Identificar el potencial de distintas estrategias educativas para prevenir el IAgiariasmo apoyado de herramientas tecnológicas que permitan la intervención de la Inteligencia Artificial para contribuir a la creación de proyectos académicos orientados hacia el uso responsable y ético de estas tecnologías emergentes.", "sesiones": [{"id": "54-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 55, "no": 55, "eje": "Especializada", "titulo": "Mindfulness para docentes", "tipo": "Taller", "modalidad": "Presencial", "duracion": "8 hrs.", "facilitador": "Mtra. Yanit Diez Salazar", "fechas": "6, 8, 10, 13 Julio", "horario": "10:00 - 12:00 Hrs", "semana": 2, "aula": "Studio Panteras, Complejo Miyana", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Que los participantes identifiquen y expliquen los principios fundamentales del enfoque y la atención plena, analicen el impacto del estrés en su bienestar integral y apliquen ejercicios teórico-prácticos de contemplación, respiración consciente y autorregulación física y emocional. Con ello, se busca que puedan evaluar sus propias respuestas.", "sesiones": [{"id": "55-1", "fecha": "6, 8, 10, 13 Julio", "horario": "10:00 - 12:00 Hrs", "aula": "Studio Panteras, Complejo Miyana", "cupo": 25}]},
+  {"id": 56, "no": 56, "eje": "Especializada", "titulo": "Didáctica para Ciencias biológicas y microbiológicas", "tipo": "Taller", "modalidad": "Presencial", "duracion": "3 hrs.", "facilitador": "Dra. Norma Cruz Miranda", "fechas": "Jueves 16 de julio", "horario": "09:00 - 12:00 Hrs", "semana": 3, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "El docente diseñará estrategias didácticas para la enseñanza de las ciencias biológicas y microbiológicas, mediante el uso de metodologías activas y recursos experimentales, para fortalecer el aprendizaje significativo en estudiantes universitarios.", "sesiones": [{"id": "56-1", "fecha": "Jueves 16 de julio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 57, "no": 57, "eje": "Especializada", "titulo": "La transversalización de los mecanismos alternativos de solución de controversias (MASC) en la enseñanza del derecho\"", "tipo": "Taller", "modalidad": "Presencial", "duracion": "6 hrs.", "facilitador": "Mtra. Reyna Soledad García", "fechas": "13, 14 y 15 de julio", "horario": "16:00 - 18 Hrs", "semana": 3, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Los docentes de la Licenciatura en Derecho incorporaran de manera transversal los mecanismos alternativos de solución de controversias en los procesos de enseñanza - aprendizaje, fortaleciendo la formación integral de los estudiantes desde una perspectiva de cultura de paz y acceso efectivo de justicia.", "sesiones": [{"id": "57-1", "fecha": "13, 14 y 15 de julio", "horario": "16:00 - 18 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}]},
+  {"id": 58, "no": 58, "eje": "Especializada", "titulo": "Mecanismos de mediación en el aula universitaria", "tipo": "Curso", "modalidad": "Presencial", "duracion": "2 Hrs.", "facilitador": "Mtra. Reyna Soledad García", "fechas": "17 de julio", "horario": "16:00 - 18 Hrs", "semana": 3, "aula": "6305 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Conocer los mecanismos alternativos de solución y mediación de conflictos en el aula, mediante la facilitación de diálogos estructurados y entornos de aprendizaje participativos, para transformar las tensiones en el aula en oportunidades de aprendizaje significativo", "sesiones": [{"id": "58-1", "fecha": "17 de julio", "horario": "16:00 - 18 Hrs", "aula": "6305 Complejo Teocalli", "cupo": 25}]},
+  {"id": 59, "no": 59, "eje": "Especializada", "titulo": "Herramientas de IA para el Emprendimiento UVP", "tipo": "Taller", "modalidad": "Virtual", "duracion": "3 hrs.", "facilitador": "Mtro. Héctor G. Hernández Ruíz", "fechas": "30 de junio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "Sala Zoom", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "El docente conocerá el uso estratégico de herramientas de Inteligencia Artificial aplicadas al entorno empresarial, mediante la actualización tecnológica para fortalecer la cultura emprendedora institucional, que les permitirá iniciar nuevos modelos de negocios, así como potenciar la competitividad de sus empresas actuales.", "sesiones": [{"id": "59-1", "fecha": "30 de junio", "horario": "09:00 - 12:00 Hrs", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 60, "no": 60, "eje": "Especializada", "titulo": "El Contrato Pedagógico", "tipo": "Curso", "modalidad": "Presencial", "duracion": "3 hrs.", "facilitador": "Mtro. Israel Arturo Ahuatzi Flores", "fechas": "29 de junio", "horario": "09:00 - 12:00 Hrs", "semana": 1, "aula": "6304 Complejo Teocalli", "periodicidad": 1, "cupoSesion": 25, "cupo": 25, "objetivo": "Desarrollar habilidades para el control efectivo de la disciplina en el grupo, mediante estrategias apegadas al marco jurídico vigente", "sesiones": [{"id": "60-1", "fecha": "29 de junio", "horario": "09:00 - 12:00 Hrs", "aula": "6304 Complejo Teocalli", "cupo": 25}, {"id": "60-2", "fecha": "14 de julio", "horario": "15:00 - 18:00 Hrs", "aula": "6303 Complejo Teocalli", "cupo": 25}]},
+  {"id": 61, "no": 61, "eje": "Básicos", "titulo": "Ser docente UVP", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Por confirmar", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Conocer la institución en su organización y funcionamiento, identificando sus espacios, servicios, normas y reglamentos, para favorecer una participación responsable y una adecuada integración a la vida institucional.", "sesiones": [{"id": "61-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 62, "no": 62, "eje": "Básicos", "titulo": "Modelo Educativo Tlamatini", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Por confirmar", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Comprender el modelo educativo de la institución, sus principios, enfoques pedagógicos y lineamientos formativos, para orientar el proceso de aprendizaje y la participación activa en la comunidad educativa", "sesiones": [{"id": "62-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 63, "no": 63, "eje": "Básicos", "titulo": "Uso de Bibliotecas Digitales", "tipo": "Curso", "modalidad": "Virtual", "duracion": "2 Hrs.", "facilitador": "Mtro. Orlando Rodriguez Martínez", "fechas": "Jueves 02 de julio", "horario": "12:00 a 14:00 Hrs.", "semana": 1, "aula": "Sala Zoom", "periodicidad": 2, "cupoSesion": 50, "cupo": 100, "objetivo": "Conocer el uso de las bibliotecas digitales de EBSCO y VLEX, además de aprovechar las principales herramientas de estas plataformas, a través del catálogo en línea de la Biblioteca (cuyo nombre oficial es OPAC).", "sesiones": [{"id": "63-1", "fecha": "Jueves 02 de julio", "horario": "12:00 a 14:00 Hrs.", "aula": "Sala Zoom", "cupo": 50}, {"id": "63-2", "fecha": "Lunes 13 de julio", "horario": "12:00 a 14:00 Hrs.", "aula": "Sala Zoom", "cupo": 50}]},
+  {"id": 64, "no": 64, "eje": "Básicos", "titulo": "Construcción de Entornos Virtuales de Aprendizaje en UVP Online", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Por confirmar", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Explorar las herramientas y recursos que ofrece la plataforma UVP Online, a través de la navegación, organización y personalización del entorno virtual, con el fin de optimizar los procesos de enseñanza y aprendizaje en línea.", "sesiones": [{"id": "64-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 65, "no": 65, "eje": "Básicos", "titulo": "Competencias Tecnológicas - Workspaces", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Por confirmar", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Capacitar a los docentes en el dominio funcional de las herramientas básicas de Google Workspace para así eficientar la comunicación y gestión de la información en los ambientes de aprendizaje a través del uso pertinente de estas herramientas se podrá promover activamente el trabajo colaborativo entre estudiantes, resultando en una mejora tangible en la calidad de la práctica docentes y sus procesos de enseñanza.", "sesiones": [{"id": "65-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+  {"id": 66, "no": 66, "eje": "Básicos", "titulo": "ABC de la docente", "tipo": "Curso", "modalidad": "Online", "duracion": "Autogestivo", "facilitador": "Por confirmar", "fechas": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "semana": 0, "aula": "Plataforma UVP Online", "periodicidad": 1, "cupoSesion": 50, "cupo": 50, "objetivo": "Fortalecer las competencias docentes esenciales que promueven el diseño, la implementación y la evaluación de experiencias de aprendizaje significativas, mediante el uso pedagógico de las tecnologías digitales y la aplicación de enfoques centrados en el estudiante, para mejorar la calidad del proceso formativo y favorecer el desarrollo integral del alumnado.", "sesiones": [{"id": "66-1", "fecha": "Plataforma UVP Online", "horario": "Plataforma UVP Online", "aula": "Plataforma UVP Online", "cupo": 50}]},
+];
+
+const CALENDARIO = [
+  {"semana": "Semana 1: Del Lunes 29 de junio al sábado 04 de julio", "dias": [{"dia": "Lunes 29", "b1": ["Aula: Comunidad de aprendizaje", "Sincronía Académica", "El Contrato Pedagógico"], "b2": [], "b3": ["Storytelling de impacto: conectando con mis estudiantes", "Comunicación Asertiva en Entornos Académicos", "La evaluación como proceso"]}, {"dia": "Martes 30", "b1": ["Autonomía, Carácter y Propósito", "Herramientas de IA para el Emprendimiento UVP"], "b2": ["Innovación Pedagógica y Transformación Digital en la Educación"], "b3": ["De la Teoría al Aula", "Comunicación Estratégica y Gestión de Equipos"]}, {"dia": "Miércoles 1", "b1": ["Activación física durante las clases como herramienta de mejora en el aprendizaje*", "Pensamiento Analítico y Lógico"], "b2": ["De la práctica profesional a la identidad docente"], "b3": ["Programación Asistida por Inteligencia Artificial", "Conceptos básicos del diseño curricular", "Principos de la neuropsicopedagogia"]}, {"dia": "Jueves 2", "b1": ["Autonomía, Carácter y Propósito", "Prevención del acoso, violencia de género y discriminación"], "b2": ["Uso de Bibliotecas Digitales", "Fundamentos filosóficos de la educación"], "b3": ["Aprendizaje Basado en Proyectos", "Primeros auxilios psicologicos"]}, {"dia": "Viernes 3", "b1": ["Adaptación Curricular y Metodológica en el Aula Universitaria", "El Vínculo como Motor del Aprendizaje", "Metodología STEM"], "b2": ["Sentido social de la educación superior"], "b3": ["Programación Asistida por Inteligencia Artificial", "Técnicas básicas de laboratorio para docencia en ciencias químico biológicas en ciencias de la salud"]}, {"dia": "Sábado 4", "b1": ["Flipped Classroom", "Primeros auxilios"], "b2": [], "b3": []}]},
+  {"semana": "Semana 2: Del Lunes 6 de Julio al Sábado 11 de Julio", "dias": [{"dia": "Lunes 6", "b1": ["Alineación: EC0217", "Primeros auxilios psicologicos", "Introducción a la escritura de articulos cientificos en LaTex con Overleaf y Gemini"], "b2": ["Responsabilidad Social UVP"], "b3": ["Amoxtli Práctico", "Flipped Classroom"]}, {"dia": "Martes 7", "b1": ["Programación Asistida por Inteligencia Artificial", "Conceptos básicos del diseño curricular", "Creación de entornos de aprendizaje seguros y colaborativos"], "b2": ["Aprendizaje híbrido y educación online"], "b3": ["Aula: Comunidad de aprendizaje", "Producción de Recursos Educativos Multimodales con IA", "Metodologías activas de aprendizaje"]}, {"dia": "Miércoles 8", "b1": ["Alineación: EC0217", "Liderazgo Docente:", "Narrativa de Ideas y Argumentos"], "b2": ["Perspectiva de Género en el Aula Universitaria"], "b3": ["El ABP en la educación superior", "Estrategias de Motivación Intrínseca", "Herramientas Digitales y Estrategias para la Colaboración en Red"]}, {"dia": "Jueves 9", "b1": ["Programación Asistida por Inteligencia Artificial", "Pedagogía Universitaria en el Siglo XXI", "Negociación Estratégica en la Gestión Académica y la Práctica Docente: Aplicación del Método Harvard de Negociación."], "b2": ["UVP ONLINE, más allá de foros y lecturas"], "b3": ["Gestión de la vida digital para la sana convivencia"]}, {"dia": "Viernes 10", "b1": ["Alineación: EC0217", "De la Teoría al Aula"], "b2": ["Innovación Pedagógica y Transformación Digital en la Educación"], "b3": ["Activación física durante las clases como herramienta de mejora en el aprendizaje*", "Simuladores médicos y mesa Anatomage", "Adaptación Curricular y Metodológica en el Aula Universitaria"]}, {"dia": "Sábado 11", "b1": ["Dinámicas de Control en el Aula", "Del contenido al producto: Cómo covertir la información en experiencias de aprendizaje digitales activas"], "b2": [], "b3": []}]},
+  {"semana": "Semana 3: Del Lunes 13 de Julio al Sábado 17 de Julio (Cierre)", "dias": [{"dia": "Lunes 13", "b1": ["Activación física durante las clases como herramienta de mejora en el aprendizaje*", "Aprendizaje Basado en Proyectos", "La inclusión en el aula ¿Neurodivergencias?"], "b2": ["Sentido social de la educación superior", "Uso de Bibliotecas Digitales"], "b3": ["Autonomía, Carácter y Propósito", "Primeros auxilios", "La transversalización de los mecanismos alternativos de solución de controversias (MASC) en la enseñanza del derecho\""]}, {"dia": "Martes 14", "b1": ["Arquitectura de Aprendizaje Activo", "Amoxtli Práctico", "Comunicación Estratégica y Gestión de Equipos"], "b2": ["Epistemología y Ciencia del Aprendizaje Humano"], "b3": ["El Contrato Pedagógico", "La transversalización de los mecanismos alternativos de solución de controversias (MASC) en la enseñanza del derecho\""]}, {"dia": "Miércoles 15", "b1": ["Arquitectura de Aprendizaje Universitario", "Comunicación Asertiva en Entornos Académicos", "Recursos educativos"], "b2": ["Aprendizaje híbrido y educación online"], "b3": ["Autonomía, Carácter y Propósito", "Metodología STEM", "La transversalización de los mecanismos alternativos de solución de controversias (MASC) en la enseñanza del derecho\""]}, {"dia": "Jueves 16", "b1": ["Aula: Comunidad de aprendizaje", "Gestión de la vida digital para la sana convivencia", "Didactica para Ciencias biologicas y microbiologicas"], "b2": ["De la práctica profesional a la identidad docente"], "b3": ["Sincronía Académica", "Principos de la neuropsicopedagogia"]}, {"dia": "Viernes 17", "b1": ["Storytelling de impacto: conectando con mis estudiantes", "Gestión del celular como herramienta pedagógica."], "b2": ["UVP ONLINE, más allá de foros y lecturas"], "b3": ["El Vínculo como Motor del Aprendizaje", "Primeros auxilios psicologicos", "Creación de entornos de aprendizaje seguros y colaborativos"]}]},
+];
+
+let activeEje = 'todos';
+let activeModal = 'Todos';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxf-Ym9iMpUgHNc5eUe08QJLrH1XsVCugAHwmlWX773d3DW0oxhDjBVsy6INv9ff2ne/exec'; // PEGA_AQUI_TU_URL_DE_GOOGLE_APPS_SCRIPT
+let availabilityByCourseId = {};
+
+function getBadgeClass(m) {
+  if (!m) return 'badge-modalidad-presencial';
+  const ml = m.toLowerCase();
+  if (ml.includes('presencial')) return 'badge-modalidad-presencial';
+  if (ml.includes('virtual')) return 'badge-modalidad-virtual';
+  return 'badge-modalidad-online';
+}
+
+function getCourse(id) {
+  return CURSOS.find(x => x.id === Number(id));
+}
+
+function getSession(courseId, sessionId) {
+  const c = getCourse(courseId);
+  return c?.sesiones.find(s => s.id === sessionId);
+}
+
+function getSessionAvailability(courseId, sessionId) {
+  const c = getCourse(courseId);
+  const session = getSession(courseId, sessionId);
+  const live = availabilityByCourseId[String(courseId)]?.sesiones?.[sessionId] || {};
+  const cupo = Number(live.cupo ?? session?.cupo ?? c?.cupoSesion ?? 0);
+  const inscritos = Number(live.inscritos ?? 0);
+  const disponible = cupo <= 0 ? false : inscritos < cupo;
+  const restantes = Math.max(cupo - inscritos, 0);
+  const porcentaje = cupo > 0 ? Math.min(Math.round((inscritos / cupo) * 100), 100) : 0;
+  return { cupo, inscritos, disponible, restantes, porcentaje };
+}
+
+function getCourseAvailability(id) {
+  const c = getCourse(id);
+  if (!c) return { cupo: 0, inscritos: 0, disponible: false, restantes: 0, porcentaje: 0 };
+  const sessions = c.sesiones.map(s => getSessionAvailability(c.id, s.id));
+  const cupo = sessions.reduce((sum, s) => sum + Number(s.cupo || 0), 0);
+  const inscritos = sessions.reduce((sum, s) => sum + Number(s.inscritos || 0), 0);
+  const disponible = sessions.some(s => s.disponible);
+  const restantes = sessions.reduce((sum, s) => sum + Number(s.restantes || 0), 0);
+  const porcentaje = cupo > 0 ? Math.min(Math.round((inscritos / cupo) * 100), 100) : 0;
+  return { cupo, inscritos, disponible, restantes, porcentaje };
+}
+
+function renderCapacity(id) {
+  const c = getCourse(id);
+  if (!c) return '';
+  const summary = getCourseAvailability(id);
+  if (!summary.cupo) return '<span class="capacity-full">Cupo por confirmar</span>';
+  const sessions = c.sesiones.map(s => {
+    const a = getSessionAvailability(c.id, s.id);
+    return `<span class="${a.disponible ? 'capacity-open' : 'capacity-full'}">${s.fecha} · ${s.horario} · ${s.aula} · ${a.inscritos}/${a.cupo}</span>`;
+  }).join('');
+  return `
+    <div class="course-capacity">
+      <span class="${summary.disponible ? 'capacity-open' : 'capacity-full'}">${summary.inscritos}/${summary.cupo} inscritos</span>
+      <div class="capacity-meter" aria-hidden="true"><span style="--fill:${summary.porcentaje}%"></span></div>
+      <span>${summary.disponible ? `${summary.restantes} lugares` : 'Cupo lleno'}</span>
+    </div>
+    <div class="course-capacity">${sessions}</div>
+  `;
+}
+
+async function loadAvailability() {
+  const summary = document.getElementById('availabilitySummary');
+  if (!GOOGLE_SCRIPT_URL) return;
+  try {
+    const response = await fetch(`${GOOGLE_SCRIPT_URL}?action=availability&ts=${Date.now()}`);
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error || 'availability');
+    availabilityByCourseId = result.cursos || {};
+    const full = CURSOS.filter(c => !getCourseAvailability(c.id).disponible).length;
+    if (summary) summary.textContent = full ? `${full} curso${full !== 1 ? 's' : ''} sin horarios disponibles.` : 'Todos los cursos publicados tienen al menos un horario disponible.';
+  } catch (error) {
+    if (summary) summary.textContent = 'No se pudo cargar el contador en vivo. Se muestra el cupo base del programa.';
+  }
+  applyFilters();
+  populateCourseSelect();
+  setRegistrationCourse(document.getElementById('courseSelect').value);
+}
+
+function renderCourses(list) {
+  const grid = document.getElementById('coursesGrid');
+  const count = document.getElementById('coursesCount');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted);">No se encontraron cursos con esos filtros.</div>';
+    count.innerHTML = 'Mostrando <strong>0</strong> cursos';
+    return;
+  }
+  count.innerHTML = `Mostrando <strong>${list.length}</strong> curso${list.length !== 1 ? 's' : ''}`;
+  grid.innerHTML = list.map(c => `
+    <div class="course-card" onclick="openModal(${c.id})">
+      <div class="course-card-header">
+        <span class="course-num"># ${String(c.no).padStart(2,'0')}</span>
+        <div class="course-badges">
+          <span class="badge badge-tipo">${c.tipo}</span>
+          <span class="badge ${getBadgeClass(c.modalidad)}">${c.modalidad}</span>
+        </div>
+      </div>
+      <div class="course-eje">${c.eje}</div>
+      <div class="course-title">${c.titulo}</div>
+      <div class="course-facilitator">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        ${c.facilitador}
+      </div>
+      <div class="course-meta">
+        ${c.fechas !== 'Por confirmar' ? `<span class="course-meta-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>${c.fechas}</span>` : '<span class="course-meta-item" style="color:#FF8C5A;">Fecha por confirmar</span>'}
+        ${c.duracion !== 'A definir' ? `<span class="course-meta-item"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${c.duracion}</span>` : ''}
+        <span class="course-meta-item">Horarios: ${c.sesiones.length}</span>
+        <span class="course-meta-item">Cupo total: ${c.cupo || 'Por confirmar'}</span>
+      </div>
+      <div class="course-objective">${c.objetivo}</div>
+      ${renderCapacity(c.id)}
+      <button class="course-action" type="button" ${getCourseAvailability(c.id).disponible ? '' : 'disabled'} onclick="event.stopPropagation(); openRegistration(${c.id});">${getCourseAvailability(c.id).disponible ? 'Inscríbete' : 'Sin horarios disponibles'}</button>
+    </div>
+  `).join('');
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let list = CURSOS.filter(c => {
+    const matchEje = activeEje === 'todos' || c.eje === activeEje;
+    const matchModal = activeModal === 'Todos' || (activeModal === 'Online' ? (c.modalidad === 'Online') : c.modalidad === activeModal);
+    const matchSearch = !q || c.titulo.toLowerCase().includes(q) || c.facilitador.toLowerCase().includes(q) || c.objetivo.toLowerCase().includes(q) || c.eje.toLowerCase().includes(q);
+    return matchEje && matchModal && matchSearch;
+  });
+  renderCourses(list);
+}
+
+function filterByEje(eje, el) {
+  activeEje = eje;
+  document.querySelectorAll('.eje-card').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('cursos').scrollIntoView({ behavior: 'smooth' });
+  applyFilters();
+}
+
+function filterByModal(modal, el) {
+  activeModal = modal;
+  document.querySelectorAll('.filter-btn').forEach(e => e.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function openModal(id) {
+  const c = CURSOS.find(x => x.id === id);
+  if (!c) return;
+  const availability = getCourseAvailability(id);
+  const sessionList = c.sesiones.map(s => {
+    const a = getSessionAvailability(c.id, s.id);
+    return `<div class="modal-section-value">${s.fecha} · ${s.horario} · ${s.aula} · <span class="${a.disponible ? 'capacity-open' : 'capacity-full'}">${a.inscritos}/${a.cupo} inscritos</span></div>`;
+  }).join('');
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-eje">${c.eje}</div>
+    <div class="modal-title">${c.titulo}</div>
+    <div class="modal-badges">
+      <span class="badge badge-tipo">${c.tipo}</span>
+      <span class="badge ${getBadgeClass(c.modalidad)}">${c.modalidad}</span>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Objetivo</div>
+      <div class="modal-section-value">${c.objetivo}</div>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-section">
+        <div class="modal-section-label">Facilitador</div>
+        <div class="modal-section-value">${c.facilitador}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Duración</div>
+        <div class="modal-section-value">${c.duracion}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Horarios disponibles</div>
+        ${sessionList}
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Cupo por horario</div>
+        <div class="modal-section-value">${c.cupoSesion || 'Por confirmar'} docentes</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Cupo total</div>
+        <div class="modal-section-value">${availability.inscritos}/${availability.cupo || 'Por confirmar'} inscritos · ${availability.disponible ? `${availability.restantes} lugares disponibles` : 'sin horarios disponibles'}</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Periodicidad</div>
+        <div class="modal-section-value">${c.periodicidad || 1} sesión(es) · ${c.cupoSesion || 0} docentes por sesión</div>
+      </div>
+    </div>
+    ${renderCapacity(c.id)}
+    <div class="modal-actions">
+      <button class="btn-primary" type="button" ${availability.disponible ? '' : 'disabled'} onclick="openRegistration(${c.id})">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+        ${availability.disponible ? 'Inscríbete' : 'Sin horarios disponibles'}
+      </button>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+function populateCourseSelect() {
+  const select = document.getElementById('courseSelect');
+  if (!select) return;
+  select.innerHTML = '<option value="">Selecciona un curso</option>' + CURSOS
+    .map(c => {
+      const a = getCourseAvailability(c.id);
+      const suffix = a.cupo ? ` · ${a.inscritos}/${a.cupo} inscritos${a.disponible ? '' : ' · CUPO LLENO'}` : '';
+      return `<option value="${c.id}" ${a.disponible ? '' : 'disabled'}>${String(c.no).padStart(2,'0')} · ${c.titulo}${suffix}</option>`;
+    })
+    .join('');
+}
+
+function populateSessionSelect(courseId, preferredSessionId = '') {
+  const select = document.getElementById('sessionSelect');
+  const c = getCourse(courseId);
+  if (!select) return;
+  if (!c) {
+    select.innerHTML = '<option value="">Primero selecciona un curso</option>';
+    return;
+  }
+  select.innerHTML = '<option value="">Selecciona horario y aula</option>' + c.sesiones.map(s => {
+    const a = getSessionAvailability(c.id, s.id);
+    const label = `${s.fecha} · ${s.horario} · ${s.aula} · ${a.inscritos}/${a.cupo} inscritos${a.disponible ? '' : ' · CUPO LLENO'}`;
+    return `<option value="${s.id}" ${a.disponible ? '' : 'disabled'}>${label}</option>`;
+  }).join('');
+  const target = preferredSessionId || c.sesiones.find(s => getSessionAvailability(c.id, s.id).disponible)?.id || '';
+  select.value = target;
+  setRegistrationSession(target);
+}
+
+function setRegistrationSession(sessionId) {
+  const courseId = document.getElementById('courseSelect').value;
+  const session = getSession(courseId, sessionId);
+  const status = document.getElementById('formStatus');
+  const button = document.getElementById('registrationSubmit');
+  const availability = session ? getSessionAvailability(courseId, sessionId) : { disponible: false };
+  document.getElementById('sessionDate').value = session ? session.fecha : '';
+  document.getElementById('sessionSchedule').value = session ? session.horario : '';
+  document.getElementById('sessionRoom').value = session ? session.aula : '';
+  if (button) button.disabled = Boolean(!session || !availability.disponible);
+  if (status && session && !availability.disponible) {
+    status.className = 'form-status error';
+    status.textContent = 'Este horario ya no tiene cupo disponible.';
+  } else if (status && ['Este horario ya no tiene cupo disponible.', 'Este curso ya no tiene horarios disponibles.'].includes(status.textContent)) {
+    status.className = 'form-status';
+    status.textContent = '';
+  }
+}
+
+function setRegistrationCourse(id) {
+  const c = CURSOS.find(x => x.id === Number(id));
+  const status = document.getElementById('formStatus');
+  const button = document.getElementById('registrationSubmit');
+  const availability = c ? getCourseAvailability(c.id) : { disponible: true };
+  document.getElementById('courseId').value = c ? c.id : '';
+  document.getElementById('courseModality').value = c ? c.modalidad : '';
+  populateSessionSelect(id);
+  if (button) button.disabled = Boolean(!c || !availability.disponible || !document.getElementById('sessionSelect').value);
+  if (status && c && !availability.disponible) {
+    status.className = 'form-status error';
+    status.textContent = 'Este curso ya no tiene horarios disponibles.';
+  } else if (status && status.textContent === 'Este curso ya no tiene horarios disponibles.') {
+    status.className = 'form-status';
+    status.textContent = '';
+  }
+}
+
+function openRegistration(id, sessionId = '') {
+  const availability = getCourseAvailability(id);
+  if (!availability.disponible) {
+    const status = document.getElementById('formStatus');
+    closeModalBtn();
+    document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' });
+    status.className = 'form-status error';
+    status.textContent = 'Este curso ya no tiene horarios disponibles. Selecciona otra opción.';
+    return;
+  }
+  closeModalBtn();
+  const select = document.getElementById('courseSelect');
+  if (select && id) {
+    select.value = String(id);
+    setRegistrationCourse(id);
+    if (sessionId) {
+      document.getElementById('sessionSelect').value = sessionId;
+      setRegistrationSession(sessionId);
+    }
+  }
+  document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('fullName').focus({ preventScroll: true }), 450);
+}
+
+function getRegistrationPayload() {
+  const form = document.getElementById('registrationForm');
+  const data = Object.fromEntries(new FormData(form).entries());
+  const c = CURSOS.find(x => x.id === Number(data.curso));
+  const session = getSession(data.curso, data.sesion_id);
+  return {
+    fecha_registro: new Date().toISOString(),
+    nombre: data.nombre.trim(),
+    matricula: data.matricula.trim(),
+    correo: data.correo.trim(),
+    curso_id: c ? c.id : data.curso_id,
+    sesion_id: session ? session.id : data.sesion_id,
+    curso: c ? c.titulo : data.curso,
+    eje: c ? c.eje : '',
+    tipo: c ? c.tipo : '',
+    modalidad: c ? c.modalidad : data.modalidad,
+    fechas: session ? session.fecha : data.sesion_fecha,
+    horario: session ? session.horario : data.sesion_horario,
+    aula: session ? session.aula : data.sesion_aula,
+    periodicidad: c ? c.periodicidad : '',
+    cupo_sesion: session ? session.cupo : '',
+    cupo: c ? c.cupo : ''
+  };
+}
+
+async function submitRegistration(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const status = document.getElementById('formStatus');
+  const button = document.getElementById('registrationSubmit');
+  if (!form.reportValidity()) return;
+  const selectedCourseId = document.getElementById('courseSelect').value;
+  const selectedSessionId = document.getElementById('sessionSelect').value;
+  if (!getSessionAvailability(selectedCourseId, selectedSessionId).disponible) {
+    status.className = 'form-status error';
+    status.textContent = 'Este horario ya está lleno. Selecciona otra opción disponible.';
+    return;
+  }
+  if (!GOOGLE_SCRIPT_URL) {
+    status.className = 'form-status error';
+    status.textContent = 'Falta pegar la URL de Google Apps Script en GOOGLE_SCRIPT_URL.';
+    return;
+  }
+  button.disabled = true;
+  status.className = 'form-status';
+  status.textContent = 'Enviando inscripción...';
+  try {
+    // Google Apps Script (ContentService) no puede enviar el header
+    // Access-Control-Allow-Origin, así que en un origen https (GitHub Pages)
+    // el navegador bloquea la LECTURA de la respuesta aunque el POST sí se
+    // escriba en la hoja. Por eso enviamos en modo 'no-cors': el dato se
+    // guarda igual y confirmamos el resultado recargando el contador en vivo
+    // (ese GET sí es legible porque pasa por googleusercontent.com).
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(getRegistrationPayload())
+    });
+    form.reset();
+    setRegistrationCourse('');
+    status.className = 'form-status ok';
+    status.textContent = 'Inscripción enviada. Gracias.';
+    await loadAvailability();
+  } catch (error) {
+    status.className = 'form-status error';
+    status.textContent = 'No se pudo enviar. Revisa tu conexión e intenta de nuevo.';
+    await loadAvailability();
+  } finally {
+    button.disabled = !getSessionAvailability(document.getElementById('courseSelect').value, document.getElementById('sessionSelect').value).disponible;
+  }
+}
+
+function buildCalendar(weekIdx) {
+  const w = CALENDARIO[weekIdx];
+  let html = `<div class="calendar-grid active"><div class="calendar-table-wrap"><table class="calendar-table"><thead><tr>
+    <th>Día</th><th>Bloque 1 · 09:00 – 12:00</th><th>Bloque 2 · 12:00 – 14:00</th><th>Bloque 3 · 15:00 – 18:00</th>
+  </tr></thead><tbody>`;
+  for (const d of w.dias) {
+    html += `<tr><td class="cal-day-label">${d.dia}</td>`;
+    for (const block of [d.b1, d.b2, d.b3]) {
+      html += '<td>';
+      if (block && block.length) {
+        block.forEach(ev => {
+          const found = CURSOS.find(c => c.titulo.toLowerCase().includes(ev.toLowerCase().slice(0,20)));
+          if (found) html += `<div class="cal-event" onclick="openModal(${found.id})">${ev}</div>`;
+          else html += `<div class="cal-event">${ev}</div>`;
+        });
+      } else {
+        html += `<div class="cal-empty">—</div>`;
+      }
+      html += '</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</tbody></table></div></div>';
+  return html;
+}
+
+let currentWeek = 0;
+function showWeek(idx, el) {
+  currentWeek = idx;
+  document.querySelectorAll('.week-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('calendarContainer').innerHTML = buildCalendar(idx);
+}
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1800;
+  const start = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target).toLocaleString('es-MX');
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString('es-MX');
+  };
+  requestAnimationFrame(update);
+}
+
+// Intersection observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      const counters = entry.target.querySelectorAll('[data-target]');
+      counters.forEach(c => animateCounter(c));
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Hamburger
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Init
+populateCourseSelect();
+document.getElementById('courseSelect').addEventListener('change', e => setRegistrationCourse(e.target.value));
+document.getElementById('sessionSelect').addEventListener('change', e => setRegistrationSession(e.target.value));
+document.getElementById('registrationForm').addEventListener('submit', submitRegistration);
+renderCourses(CURSOS);
+document.getElementById('calendarContainer').innerHTML = buildCalendar(0);
+loadAvailability();
+</script>
+</body>
+</html>
